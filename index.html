@@ -66,6 +66,7 @@
     <b>Android telefon</b>
     <p class="not" style="margin:4px 0 12px">KARLED Kur uygulamasını indirip açın; etiketi uygulamayla okutunca kurulum kendiliğinden ilerler.</p>
     <a class="ana" id="apk" href="https://github.com/karled-design/karled-kur-indir/releases/latest/download/KARLED-Kur.apk">KARLED Kur'u indir</a>
+    <p class="not" style="margin:12px 0 0">Uygulama yüklenemiyorsa: etiketteki <b>«1 · Ağa katıl»</b> karekodunu telefonun kamerasıyla okutup ağa katılın, sonra <b>«2 · Sayfayı aç»</b> karekodunu okutun.</p>
   </section>
 
   <section class="kart" id="ekle" hidden>
@@ -120,7 +121,12 @@
   var tamEkran = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
   // CT-516: Android telefon indirme kartını görür; «Ana Ekrana Ekle» yalnız iPhone Safari içindir.
   var android = /Android/i.test(navigator.userAgent);
-  if (android) document.getElementById("android").hidden = false;
+  if (android) {
+    document.getElementById("android").hidden = false;
+    // Bu sayfanın geri kalanı iPhone'a özgüdür (Kamera, Safari, «internet yok» penceresi); Android'de gösterilmez.
+    // style.display: .ana gibi display veren sınıflar «hidden» özniteliğini ezer.
+    document.querySelectorAll("main > :not(h1):not(#android), footer").forEach(function (el) { el.style.display = "none"; });
+  }
   if (!tamEkran && !android) document.getElementById("ekle").hidden = false;
   // İnternetsiz açılış: dosyalar ilk açılışta telefona saklanır (sw.js).
   // «orada ne yapacağım?» bağlantısı ilgili kutuyu açar.

@@ -1,7 +1,7 @@
 // KARLED Kur iPhone web uygulaması — internetsiz açılış.
 // NEDEN: iPhone cihazın kurulum ağına (internetsiz) geçince sayfa internetten gelemez; ilk açılışta saklanan
 // kopyadan açılır. Dosya değişince SURUM artırılır, eski kopya silinir (kilit: karledKurIphoneWeb.test.js).
-const SURUM = "karled-kur-4";
+const SURUM = "karled-kur-5";
 const DOSYALAR = ["./", "index.html", "manifest.webmanifest", "simge-180.png", "simge-192.png", "simge-512.png"];
 self.addEventListener("install", (o) => { o.waitUntil(caches.open(SURUM).then((c) => c.addAll(DOSYALAR))); self.skipWaiting(); });
 self.addEventListener("activate", (o) => {
