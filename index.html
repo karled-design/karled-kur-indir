@@ -60,6 +60,14 @@
 <main>
   <h1>Cihazınızı kurun</h1>
 
+  <!-- CT-516 (18 Aralık 2026, Adem kararı «Tek kod»): etiketin «İndir» kodu artık bu sayfaya gelir.
+       Android telefon uygulamayı buradan indirir; iPhone aşağıdaki uygulamasız yolu izler. -->
+  <section class="kart" id="android" hidden>
+    <b>Android telefon</b>
+    <p class="not" style="margin:4px 0 12px">KARLED Kur uygulamasını indirip açın; etiketi uygulamayla okutunca kurulum kendiliğinden ilerler.</p>
+    <a class="ana" id="apk" href="https://github.com/karled-design/karled-kur-indir/releases/latest/download/KARLED-Kur.apk">KARLED Kur'u indir</a>
+  </section>
+
   <section class="kart" id="ekle" hidden>
     <b>Uygulama gibi kullanmak için</b>
     <p class="not" style="margin:4px 0 0">İnternet varken ekleyin ve ana ekrandaki simgeye <b>bir kez dokunup açın</b>; sonra cihazın internetsiz ağındayken de açılır.</p>
@@ -110,7 +118,10 @@
 <script>
   // Ana ekrandan açılmadıysa (Safari sekmesinde) «Ana Ekrana Ekle» kutusunu göster.
   var tamEkran = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
-  if (!tamEkran) document.getElementById("ekle").hidden = false;
+  // CT-516: Android telefon indirme kartını görür; «Ana Ekrana Ekle» yalnız iPhone Safari içindir.
+  var android = /Android/i.test(navigator.userAgent);
+  if (android) document.getElementById("android").hidden = false;
+  if (!tamEkran && !android) document.getElementById("ekle").hidden = false;
   // İnternetsiz açılış: dosyalar ilk açılışta telefona saklanır (sw.js).
   // «orada ne yapacağım?» bağlantısı ilgili kutuyu açar.
   document.getElementById("ne-bag").addEventListener("click", function () { document.getElementById("ne").open = true; });
