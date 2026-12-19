@@ -4,7 +4,7 @@ KARLED cihazınızı telefonunuzdan kurmak için uygulama.
 
 ## Android
 
-**İndir:** [KARLED-Kur.apk](https://github.com/karled-design/karled-kur-indir/releases/latest/download/KARLED-Kur.apk) — son sürüm 1.0.2
+**İndir:** [KARLED-Kur.apk](https://github.com/karled-design/karled-kur-indir/releases/latest/download/KARLED-Kur.apk) — son sürüm 1.1.1
 
 1. Yukarıdaki bağlantıdan dosyayı indirin.
 2. Dosyayı açın. Android "bu kaynaktan yükleme izni" sorarsa izin verin.
