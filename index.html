@@ -45,6 +45,8 @@
   details[open] summary::before { transform:rotate(90deg); }
   /* Gerçek etiketle aynı üç kod, aynı sıra ve renk (kurulum_etiketi.py): İndir (turkuaz) · 1 Ağa katıl (turkuaz) ·
      2 Sayfayı aç (kehribar). İki kod turkuaz olduğu için kod adıyla anılır, renkle değil (Selin, 18 Ara 2026). */
+  /* «orada ne yapacağım?» satır içi bağlantı; dokunma alanı 44 px (Selin 19 Ara: 38 px idi) */
+  #ne-bag { padding:12px 0; }
   .etiket { display:flex; gap:8px; justify-content:center; margin:4px 0 16px; }
   .etiket figure { margin:0; flex:1 1 0; min-width:0; max-width:132px; border:3px solid; border-radius:12px; padding:6px 4px; text-align:center; background:#fff; font-size:12px; }
   .etiket .indir, .etiket .bir { border-color:var(--etiket-uygulama); } .etiket .iki { border-color:var(--etiket-tarayici); }
@@ -84,9 +86,10 @@
     <ol>
       <li>Cihazı prize takın ve bir dakika bekleyin.</li>
       <li>iPhone'un <b>Kamera</b>'sıyla etiketin <b>ortasındaki «1 · Ağa katıl»</b> karekodunu okutun ve <b>Katıl</b>'a dokunun.</li>
-      <li>Cihazın sayfası çoğu zaman kendiliğinden açılır: açıldıysa orada devam edin (<a href="#ne" id="ne-bag">orada ne yapacağım?</a>).</li>
-      <li>Açılmadıysa buraya dönün ve aşağıdaki düğmeye dokunun.</li>
-      <li>O sayfayı kapatırken iPhone "internet yok" derse <b>internetsiz kullan</b>'ı seçin; yoksa iPhone cihazın ağından çıkar.</li>
+      <!-- Selin, 18 Ara 2026: «internet yok» uyarısı en sonda (5. adım) kalıyordu; o soru sayfa açılıp kapanırken,
+           yani bu adımda gelir. Uyarı tam o anın yanında. Kilit: tests/e2e/iphone-kurulum-sayfasi.spec.js -->
+      <li>Cihazın sayfası çoğu zaman kendiliğinden açılır: açıldıysa orada devam edin (<a href="#ne" id="ne-bag">orada ne yapacağım?</a>). iPhone <b>"internet yok"</b> derse <b>internetsiz kullan</b>'ı seçin; yoksa iPhone cihazın ağından çıkar.</li>
+      <li>Sayfa açılmadıysa buraya dönün ve aşağıdaki düğmeye dokunun.</li>
     </ol>
   </section>
 
@@ -94,15 +97,8 @@
   <p class="not" id="sinir">iPhone'da bu uygulama Wi‑Fi'ye kendisi katılamaz; cihazın ağına katılmayı iPhone'un Kamera'sı yapar.</p>
 
   <!-- Selin, 18 Ara: ilk ekran kurulumun kendisi; «Ana Ekrana Ekle» kutusu yardımların üstüne alındı. -->
-  <section class="kart" id="ekle" hidden>
-    <b>Uygulama gibi kullanmak için</b>
-    <p class="not" style="margin:4px 0 0">İnternet varken ekleyin ve ana ekrandaki simgeye <b>bir kez dokunup açın</b>; sonra cihazın internetsiz ağındayken de açılır.</p>
-    <ol>
-      <li>Safari'nin altındaki Paylaş düğmesine dokunun.</li>
-      <li>«Ana Ekrana Ekle»yi seçin.</li>
-      <li>«Ekle»ye dokunun; ana ekranda KARLED Kur simgesi çıkar.</li>
-    </ol>
-  </section>
+  <!-- Selin, 18–19 Ara 2026: yardımlar sayfanın dibindeydi (y=982, «Ana Ekrana Ekle»nin altında); takılan kişi
+       kurulumun hemen altında bulsun. «Ana Ekrana Ekle» bir kerelik iş, yardımların altında. -->
   <details>
     <summary>Kodu okutamıyorum</summary>
     <ol>
@@ -117,10 +113,24 @@
     <p>Ayarlar → Wi‑Fi'de iPhone'un <b>KARLED-</b> ağına bağlı olduğuna bakın; bağlı değilse 2. adımı yeniden yapın.</p>
     <p>Etiketteki <b>«2 · Sayfayı aç»</b> karekodunu Kamera ile okutmak da aynı sayfayı açar.</p>
   </details>
+  <details>
+    <summary>KARLED- ağı listede yok</summary>
+    <p>Cihazı fişten çekip yeniden takın ve bir dakika bekleyin. Cihaz daha önce bir panele eklendiyse kurulum ağı kapalı olabilir; paneli kuran kişiye sorun.</p>
+  </details>
   <details id="ne">
     <summary>Sayfada ne yapacağım?</summary>
-    <p>Cihazın sayfasında «Bağlan»a dokunun, ev ağınızı seçin, şifresini yazın ve «Kaydet ve Bağlan»a basın. Bitince «Ev ağına dön»e basın; iPhone ev ağına döner.</p>
+    <p>Cihazın sayfasında üstteki <b>«Tek başına»</b> düğmesine dokunun, ev ağınızı seçin, şifresini yazın ve <b>«Kaydet ve Bağlan»</b>a basın. Bitince <b>«Ev ağına dön»</b>e basın; iPhone ev ağına döner.</p>
+    <p>Cihaz artık ev ağınızda: panelin <b>Cihazlar › Yeni cihazlar</b> listesinde görünür, panele oradan eklenir.</p>
   </details>
+  <section class="kart" id="ekle" hidden>
+    <b>Uygulama gibi kullanmak için</b>
+    <p class="not" style="margin:4px 0 0">İnternet varken ekleyin ve ana ekrandaki simgeye <b>bir kez dokunup açın</b>; sonra cihazın internetsiz ağındayken de açılır.</p>
+    <ol>
+      <li>Safari'nin altındaki Paylaş düğmesine dokunun.</li>
+      <li>«Ana Ekrana Ekle»yi seçin.</li>
+      <li>«Ekle»ye dokunun; ana ekranda KARLED Kur simgesi çıkar.</li>
+    </ol>
+  </section>
 </main>
 <footer class="not">Android telefon için: <a href="https://github.com/karled-design/karled-kur-indir/releases/latest/download/KARLED-Kur.apk">KARLED Kur uygulaması</a></footer>
 <script>
