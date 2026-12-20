@@ -20,3 +20,6 @@ Hangi sürümün yüklü olduğu uygulamanın ilk ekranının altında yazar.
 
 Uygulama mağazasında değildir. Bu bağlantıyı iPhone'da Safari ile açıp yol gösteren sayfayı ana ekrana ekleyin:
 [karled-design.github.io/karled-kur-indir](https://karled-design.github.io/karled-kur-indir/)
+
+## Rehber kitabı
+Kurulumdan günlük kullanıma ve sorunlara kadar her şey tek PDF'te (Windows, Mac, Android, iPhone ve baştan sona senaryolar): [KARLED_Rehber_Kitabi.pdf](https://github.com/karled-design/karledpanel-indir/raw/main/KARLED_Rehber_Kitabi.pdf)
